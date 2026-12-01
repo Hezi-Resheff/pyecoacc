@@ -16,3 +16,6 @@ Clemente-Echidna,Echidnas,Clemente_Echidna,read_clemente_echidna,echidnas.csv,cl
 Clemente-Impala,Impalas,Clemente_Impala,read_clemente_impala,impalas.csv,TBD
 Gaschk-Quoll,Quolls,Gaschk_Quoll,read_gaschk_quoll,quolls.csv,gaschk2023resting
 Galea-Cat,Cats,Galea_Cat,read_galea_cat,cats.csv,"galea2021quantifying,wilson2026conservation"
+Kimber-Dingo,Dingo,kimber_dingo,read_kimber_dingo,dingo.csv,TBD
+Pranav-Hyena,Hyena,pranav_hyena,read_pranav_hyena,hyena.csv,TBD
+Pranav-Hyrax,Hyrax,pranav_hyrax,read_pranav_hyrax,hyrax.csv,TBD

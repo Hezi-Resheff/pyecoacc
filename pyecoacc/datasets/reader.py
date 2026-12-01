@@ -439,21 +439,67 @@ def read_galea_cat():
     return df 
 
         
+def read_kimber_dingo():
+    raw_folder = reg.loc["Kimber-Dingo", "raw-folder"]
+    df = pd.read_csv(os.path.join(RAW_DIR, raw_folder, "Combined Dingo Data.csv"), index_col=None)
 
+    df.rename(columns={
+        "ID": ANIMAL_ID_COL_NAME,
+        "Time": TIMESTAMP_COL_NAME,
+        "Activity": BEHAVIOR_COL_NAME,
+        "X": ACC_X_COL_NAME,
+        "Y": ACC_Y_COL_NAME, 
+        "Z": ACC_Z_COL_NAME 
+        }, inplace=True)
+            
+    
+    df[TIMESTAMP_COL_NAME] = pd.to_datetime(
+        df[TIMESTAMP_COL_NAME], format='%Y/%m/%d %H:%M:%S.%f', errors='coerce'
+    )
+    return df
+
+
+def read_pranav_hyena():
+    raw_folder = reg.loc["Pranav-Hyena", "raw-folder"]
+    df = pd.read_csv(os.path.join(RAW_DIR, raw_folder, "hyena_pyecoacc.csv"), index_col=None, header=0)
+    
+    df.insert(1, "end_time", pd.NA)
+   
+    df.columns = ["start_time", "end_time"] + \
+        [ACC_X_COL_NAME, ACC_Y_COL_NAME, ACC_Z_COL_NAME] * 75 + [BEHAVIOR_COL_NAME, ANIMAL_ID_COL_NAME]
+    
+    # move behav to 4-th position
+    behav = df.pop(BEHAVIOR_COL_NAME)
+    df.insert(3, BEHAVIOR_COL_NAME, behav)
+    
+    # move ID to first position
+    ID = df.pop(ANIMAL_ID_COL_NAME)
+    df.insert(0, ANIMAL_ID_COL_NAME, ID)
+   
+    return df
+
+def read_pranav_hyrax():    
+    raw_folder = reg.loc["Pranav-Hyrax", "raw-folder"]
+    df = pd.read_csv(os.path.join(RAW_DIR, raw_folder, "hyrax_pyecoacc.csv"), index_col=None, header=0)
+    
+    df.insert(1, "end_time", pd.NA)
+   
+    df.columns = ["start_time", "end_time"] + \
+        [ACC_X_COL_NAME, ACC_Y_COL_NAME, ACC_Z_COL_NAME] * 100 + [BEHAVIOR_COL_NAME, ANIMAL_ID_COL_NAME]     
+        
+    # move behav to 4-th position
+    behav = df.pop(BEHAVIOR_COL_NAME)
+    df.insert(3, BEHAVIOR_COL_NAME, behav)  
+    
+    # move ID to first position
+    ID = df.pop(ANIMAL_ID_COL_NAME)
+    df.insert(0, ANIMAL_ID_COL_NAME, ID)
+    
+    return df
 
 
 if __name__ == "__main__":
-    df = read_gaschk_quoll()
+    df = read_pranav_hyrax()
     print(df.head())
-    print(df.info())
-    print(df.shape)
-    print(df.groupby(BEHAVIOR_COL_NAME).size())
-    print(type(df.loc[0, "ts"]))
-    print(df.loc[0, "ts"])
-    
-    frame = df 
-    sample_gap = frame["ts"].diff().median()
-    print(f"Median sample gap: {sample_gap}")
-    
-    # sample_hz = 1/sample_gap.total_seconds()
+    # print(df.state)
     

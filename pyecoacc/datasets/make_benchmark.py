@@ -27,6 +27,10 @@ BEHAV_FILTER = {
 }
 
 
+ALREADY_SEGMENTED = ("Spiegel-Vultures", "Efrat-Vultures", "Rotics-Storks", "Sasha-Cranes", "Weibke-Hares", 
+                     "Pranav-Hyena", "Pranav-Hyrax")
+
+
 def make_min_max_segments(min_seg=MINIMUM_BEHAVIOR_SEGMENTS, 
                           max_seg=MAXIMUM_BEHAVIOR_SEGMENTS, 
                           path=BENCHMARK_TARGET_DIR, 
@@ -60,7 +64,7 @@ def make_min_max_segments(min_seg=MINIMUM_BEHAVIOR_SEGMENTS,
         if animal in ("Annett-Gliders", "Clemente-Impala", "Gaschk-Quoll", "Galea-Cat"):   
             check_gap = False 
                 
-        if animal not in ("Spiegel-Vultures", "Efrat-Vultures", "Rotics-Storks", "Sasha-Cranes", "Weibke-Hares"): # These already come as segments 
+        if animal not in ALREADY_SEGMENTED: # These already come as segments 
             segments = segment(raw_data, 
                             id_column=ANIMAL_ID_COL_NAME, 
                             time_column=TIMESTAMP_COL_NAME, 
