@@ -32,7 +32,8 @@ def read_rotics_molerats():
         "y": ACC_Y_COL_NAME, 
         "z": ACC_Z_COL_NAME 
     }, inplace=True)
-    
+
+
     df[[ACC_X_COL_NAME, ACC_Y_COL_NAME, ACC_Z_COL_NAME]] *= G_EARTH # G-> ms^-2
     
     return df 
@@ -65,6 +66,8 @@ def read_rotics_meerkats():
         "y": ACC_Y_COL_NAME, 
         "z": ACC_Z_COL_NAME 
     }, inplace=True)
+    
+    data.ID = data.ID.str.split("_").str[0] # remove the date string from the ID 
     
     data[[ACC_X_COL_NAME, ACC_Y_COL_NAME, ACC_Z_COL_NAME]] *= G_EARTH # G-> ms^-2
     
@@ -242,7 +245,7 @@ def read_ladds_seals():
         
         for file in data_files:
             frame = pd.read_csv(os.path.join(path, animal, file), 
-                                usecols="x y z behaviour date".split())
+                                usecols="x y z type date".split())
             frame["date"] = pd.to_datetime(frame['date'], format='%Y-%m-%d %H:%M:%S.%f', errors='coerce')
             frame["ID"] = animal 
             frame.dropna(subset=['date'], inplace=True)
@@ -253,7 +256,7 @@ def read_ladds_seals():
     data.rename(columns={
          "ID": ANIMAL_ID_COL_NAME,
          "date": TIMESTAMP_COL_NAME,
-         "behaviour": BEHAVIOR_COL_NAME,
+         "type": BEHAVIOR_COL_NAME,
          "x": ACC_X_COL_NAME,
          "y": ACC_Y_COL_NAME, 
          "z": ACC_Z_COL_NAME 
@@ -498,8 +501,86 @@ def read_pranav_hyrax():
     return df
 
 
+def read_petra_eagles():
+    raw_folder = reg.loc["Petra-Eagles", "raw-folder"]
+    df = pd.read_csv(os.path.join(RAW_DIR, raw_folder, "golden_eagle_33Hz_bursts_wide_g.csv"), index_col=None, header=0)
+    
+    df.drop(["burst_id", "tag", "behav_frac", "n_behav", "video"], axis=1, inplace=True)
+    df.insert(1, "end_time", pd.NA)
+    
+    # move ID to first position
+    ID = df.pop("bird")
+    df.insert(0, ANIMAL_ID_COL_NAME, ID)
+    
+    df.columns = [ANIMAL_ID_COL_NAME, "start_time", "end_time"] + \
+            [ACC_X_COL_NAME, ACC_Y_COL_NAME, ACC_Z_COL_NAME] * 264 + [BEHAVIOR_COL_NAME]     
+        
+    return df 
+
+
+def read_desantis_rattlesnakes():
+    raw_folder = reg.loc["Desantis-Snakes", "raw-folder"]
+    df = pd.read_csv(os.path.join(RAW_DIR, raw_folder, "CRAT_ACT_TrainingDataset_2016-2018IMRS.csv"), index_col=None, header=0)
+    
+    df["ts"] = pd.to_datetime(df["Date"] + " " + df["Time"], format="%m/%d/%y %H:%M:%S")
+
+    df = df[["TagID", "ts", "X", "Z", "Behavior"]]
+    df.insert(4, "Y", 0)
+
+    df.rename(columns={
+            "TagID": ANIMAL_ID_COL_NAME,
+            "ts": TIMESTAMP_COL_NAME,
+            "Behavior": BEHAVIOR_COL_NAME,
+            "X": ACC_X_COL_NAME,
+            "Y": ACC_Y_COL_NAME, 
+            "Z": ACC_Z_COL_NAME 
+            }, inplace=True)
+
+    df[BEHAVIOR_COL_NAME] = df[BEHAVIOR_COL_NAME].str.strip().str.lower()
+    df[TIMESTAMP_COL_NAME] = pd.to_datetime(df[TIMESTAMP_COL_NAME], format='%Y-%m-%dT%H:%M:%S.%fZ', errors='coerce')
+    df[[ACC_X_COL_NAME, ACC_Y_COL_NAME, ACC_Z_COL_NAME]] *= G_EARTH  
+        
+    return df 
+
+def read_jeantet_turtles():
+    raw_folder = reg.loc["Jeantet_Turtles", "raw-folder"]
+    df = pd.read_csv(os.path.join(RAW_DIR, raw_folder, "acc_behaviors_grouped.csv"), index_col=None, header=0)
+    
+    df.rename(columns={
+            "logger_id": ANIMAL_ID_COL_NAME,
+            "timestamp": TIMESTAMP_COL_NAME,
+            "behavior": BEHAVIOR_COL_NAME,
+            "acc_x": ACC_X_COL_NAME,
+            "acc_y": ACC_Y_COL_NAME, 
+            "acc_z": ACC_Z_COL_NAME 
+            }, inplace=True)
+
+    df[TIMESTAMP_COL_NAME] = pd.to_datetime(df[TIMESTAMP_COL_NAME], format='%Y-%m-%d %H:%M:%S.%f', errors='coerce')
+        
+    return df
+
+
+def read_baglione_crows():
+    raw_folder = reg.loc["Baglione_crows", "raw-folder"]
+    df = pd.read_csv(os.path.join(RAW_DIR, raw_folder, "baglione_crows_annotated_acc.csv"), index_col=None, header=0)
+
+    df.rename(columns={
+            "animal_id": ANIMAL_ID_COL_NAME,
+            "time-stamp": TIMESTAMP_COL_NAME,
+            "behavior": BEHAVIOR_COL_NAME,
+            "X": ACC_X_COL_NAME,
+            "Y": ACC_Y_COL_NAME, 
+            "Z": ACC_Z_COL_NAME 
+            }, inplace=True)
+
+    df[TIMESTAMP_COL_NAME] = pd.to_datetime(df[TIMESTAMP_COL_NAME], format='%Y-%m-%d %H:%M:%S.%f', errors='coerce')
+        
+    return df
+
 if __name__ == "__main__":
-    df = read_pranav_hyrax()
+    df = read_ladds_seals()
     print(df.head())
-    # print(df.state)
+    print(df[ANIMAL_ID_COL_NAME].nunique())
+    
+    print(df[BEHAVIOR_COL_NAME].value_counts())
     

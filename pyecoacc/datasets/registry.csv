@@ -7,7 +7,7 @@ Harel-Baboons,Olive Baboons,harel_baboons,read_harel_baboons,baboons.csv,suire20
 Pagano-Bears,Polar Bears,pagano_bears,read_pagano_bears,bears.csv,pagano2017using
 Spiegel-Vultures,Griffon Vultures,spiegel_vultures,read_spiegel_vultures,vultures.csv,nathan2012using
 Agarwal-Dogs,African Wild Dogs,agarwal_african_wild_dogs,read_agarwal_african_wild_dogs,wild_dogs.csv,agarwal2026leveraging
-Ladds-Seals,Australian Fur Seals,ladds_seals,read_ladds_seals,seals.csv,ladds2018using
+Ladds-Seals,Seals,ladds_seals,read_ladds_seals,seals.csv,ladds2017super
 Maekawa-Gulls,Black-tailed Gulls,maekawa_gulls,read_maekawa_gulls,gulls.csv,korpela2020machine
 Efrat-Vultures,Egyptian Vultures,efrat_vultures,read_efrat_vultures,vultures_egyptian.csv,efrat2023early
 Weibke-Hares,Hares,weibke_hares,read_weibke_hares,hares.csv,ullmann2023secret
@@ -17,5 +17,9 @@ Clemente-Impala,Impalas,Clemente_Impala,read_clemente_impala,impalas.csv,TBD
 Gaschk-Quoll,Quolls,Gaschk_Quoll,read_gaschk_quoll,quolls.csv,gaschk2023resting
 Galea-Cat,Cats,Galea_Cat,read_galea_cat,cats.csv,"galea2021quantifying,wilson2026conservation"
 Kimber-Dingo,Dingo,kimber_dingo,read_kimber_dingo,dingo.csv,TBD
-Pranav-Hyena,Hyena,pranav_hyena,read_pranav_hyena,hyena.csv,TBD
-Pranav-Hyrax,Hyrax,pranav_hyrax,read_pranav_hyrax,hyrax.csv,TBD
+Pranav-Hyena,Hyena,pranav_hyena,read_pranav_hyena,hyena.csv,minasandra2023accelerometer
+Pranav-Hyrax,Hyrax,pranav_hyrax,read_pranav_hyrax,hyrax.csv,this
+Petra-Eagles,Golden Eagles,petra_eagles,read_petra_eagles,eagles.csv,hatzl2026consequences
+Desantis-Snakes,Rattlesnakes,desantis_rattlesnakes,read_desantis_rattlesnakes,snakes.csv,desantis2020integrative
+Jeantet_Turtles,Turtle,jeantet_turtles,read_jeantet_turtles,turtle.csv,jeantet2020behavioural
+Baglione_crows,Crows,Baglione_crows,read_baglione_crows,crows.csv,hoffman2024bio

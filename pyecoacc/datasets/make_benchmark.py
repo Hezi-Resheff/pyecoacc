@@ -16,7 +16,7 @@ MINIMUM_BEHAVIOR_SEGMENTS = 200
 MAXIMUM_BEHAVIOR_SEGMENTS = 1000
 
 # These are names of non-behavior segments that should not be included
-DROP_CODES = ["NotScored", "Out of sight", "other", "Other", "unknown", "Unknown"]
+DROP_CODES = ["NotScored", "Out of sight", "other", "Other", "unknown", "Unknown", "Unidentified"]
 
 # Save benchmark to here 
 BENCHMARK_TARGET_DIR = os.path.join(DATA_DIR, "segments")
@@ -27,8 +27,7 @@ BEHAV_FILTER = {
 }
 
 
-ALREADY_SEGMENTED = ("Spiegel-Vultures", "Efrat-Vultures", "Rotics-Storks", "Sasha-Cranes", "Weibke-Hares", 
-                     "Pranav-Hyena", "Pranav-Hyrax")
+ALREADY_SEGMENTED = ("Spiegel-Vultures", "Efrat-Vultures", "Rotics-Storks", "Sasha-Cranes", "Weibke-Hares", "Pranav-Hyena", "Pranav-Hyrax", "Petra-Eagles")
 
 
 def make_min_max_segments(min_seg=MINIMUM_BEHAVIOR_SEGMENTS, 
@@ -54,14 +53,19 @@ def make_min_max_segments(min_seg=MINIMUM_BEHAVIOR_SEGMENTS,
         raw_data = eval(registry.loc[animal, "load-func"])()
         
         seg_length = 1.0 if animal in ("Ladds-Seals", "Harel-Baboons", "Annett-Gliders", "Gaschk-Quoll", "Galea-Cat") else 2.0 if animal in ("Rotics-Molerats", "Rotics-Meerkats") else 3.0
+        if animal == "Desantis-Snakes":
+            seg_length = 5.0 # 1Hz
+            
         print("  -> segment length: ", seg_length)
         
         hz = None
         if animal in ("Annett-Gliders", "Clemente-Impala", "Gaschk-Quoll", "Galea-Cat"):   
             hz = 50. 
+        if animal == "Ladds-Seals":
+            hz = 25.
             
         check_gap = True
-        if animal in ("Annett-Gliders", "Clemente-Impala", "Gaschk-Quoll", "Galea-Cat"):   
+        if animal in ("Annett-Gliders", "Clemente-Impala", "Gaschk-Quoll", "Galea-Cat", "Ladds-Seals"):   
             check_gap = False 
                 
         if animal not in ALREADY_SEGMENTED: # These already come as segments 
@@ -89,7 +93,7 @@ def make_min_max_segments(min_seg=MINIMUM_BEHAVIOR_SEGMENTS,
             segments_df = segments_df[segments_df.behavior.isin(use)].copy()
         
         # --> Keep only behaviors that have at least MINIMUM_BEHAVIOR_SEGMENTS segments in the dataset, and drop any behaviors that are in DROP_CODES
-        min_segments_keep = 100 if animal in ("Harel-Baboons", "Annett-Gliders") else 50 if animal in ("Rotics-Storks", "Sasha-Cranes", "Efrat-Vultures", "Weibke-Hares") else min_seg
+        min_segments_keep = 100 if animal in ("Harel-Baboons", "Annett-Gliders", "Petra-Eagles") else 50 if animal in ("Rotics-Storks", "Sasha-Cranes", "Efrat-Vultures", "Weibke-Hares") else min_seg
         keep_behavs = segments_df.behavior.value_counts()[segments_df.behavior.value_counts() >= min_segments_keep].index 
         keep_behavs = [b for b in keep_behavs if b not in DROP_CODES]
         segments_df = segments_df[segments_df.behavior.isin(keep_behavs)].copy()

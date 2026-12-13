@@ -21,11 +21,11 @@ def segment(frame, id_column, time_column, behav_column, x_column="x", y_column=
         i_seg_start = 0
         
         for i_current_row in range(1, n-1):
-            switch = frame[behav_column].iloc[i_current_row] != frame[behav_column].iloc[i_current_row - 1]
+            switch = animal_data[behav_column].iloc[i_current_row] != animal_data[behav_column].iloc[i_current_row - 1]
             
             if check_gap:
-                t_prev = frame[time_column].iloc[i_current_row - 1]
-                t_curr = frame[time_column].iloc[i_current_row]
+                t_prev = animal_data[time_column].iloc[i_current_row - 1]
+                t_curr = animal_data[time_column].iloc[i_current_row]
                 
                 if pd.notna(t_prev) and pd.notna(t_curr):
                     time_diff = abs(t_curr - t_prev)
