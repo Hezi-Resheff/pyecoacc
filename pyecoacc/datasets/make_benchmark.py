@@ -27,7 +27,7 @@ BEHAV_FILTER = {
 }
 
 
-ALREADY_SEGMENTED = ("Spiegel-Vultures", "Efrat-Vultures", "Rotics-Storks", "Sasha-Cranes", "Weibke-Hares", "Pranav-Hyena", "Pranav-Hyrax", "Petra-Eagles")
+ALREADY_SEGMENTED = ("Spiegel-Vultures", "Efrat-Vultures", "Rotics-Storks", "Sasha-Cranes", "Weibke-Hares", "Pranav-Hyena", "Pranav-Hyrax", "Petra-Eagles", "Eshel_bats")
 
 
 def make_min_max_segments(min_seg=MINIMUM_BEHAVIOR_SEGMENTS, 

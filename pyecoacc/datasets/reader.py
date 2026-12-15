@@ -577,10 +577,25 @@ def read_baglione_crows():
         
     return df
 
+
+def read_eshel_bats():
+    raw_folder = reg.loc["Eshel_bats", "raw-folder"]
+    df = pd.read_csv(os.path.join(RAW_DIR, raw_folder, "Bats.csv"), index_col=None, header=0)
+
+    
+    behav = df.pop("behavior")
+    ID = df.pop("ID")
+
+    df.insert(0, BEHAVIOR_COL_NAME, behav)
+    df.insert(0, ANIMAL_ID_COL_NAME, ID)
+       
+    df.columns = [ANIMAL_ID_COL_NAME, BEHAVIOR_COL_NAME] + [ACC_X_COL_NAME, ACC_Y_COL_NAME, ACC_Z_COL_NAME] * 50
+    
+    return df
+
 if __name__ == "__main__":
-    df = read_ladds_seals()
+    df = read_eshel_bats()
     print(df.head())
-    print(df[ANIMAL_ID_COL_NAME].nunique())
-    
+   
+    print(df[BEHAVIOR_COL_NAME].unique())
     print(df[BEHAVIOR_COL_NAME].value_counts())
-    

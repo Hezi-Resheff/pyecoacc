@@ -23,3 +23,4 @@ Petra-Eagles,Golden Eagles,petra_eagles,read_petra_eagles,eagles.csv,hatzl2026co
 Desantis-Snakes,Rattlesnakes,desantis_rattlesnakes,read_desantis_rattlesnakes,snakes.csv,desantis2020integrative
 Jeantet_Turtles,Turtle,jeantet_turtles,read_jeantet_turtles,turtle.csv,jeantet2020behavioural
 Baglione_crows,Crows,Baglione_crows,read_baglione_crows,crows.csv,hoffman2024bio
+Eshel_bats,Bats,eshel_bats ,read_eshel_bats,bats.csv,TBD
